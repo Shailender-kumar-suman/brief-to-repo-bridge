@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- AI calls go through one server fn `askCareerAI` (src/lib/career.functions.ts) with per-task strict JSON schemas in career.server.ts; why: one validated entry point, typed UI rendering.
+- Student profile and progress live in localStorage (src/lib/store.ts), no accounts; why: hackathon MVP with zero sign-up friction.
+- Roadmap progress is weighted by task hours (src/lib/progress.ts); why: big tasks should count more.
+- Dashboard section lives in the `tab` URL search param; why: shareable, back-button friendly.
